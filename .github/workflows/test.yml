@@ -155,7 +155,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -353,7 +353,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -614,7 +614,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -747,7 +747,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         mem: 4096
         debug: true
@@ -814,7 +814,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         mem: 4096
         debug: true
@@ -962,7 +962,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1071,7 +1071,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in OpenEuler
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1153,7 +1153,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in OpenEuler
       continue-on-error: true
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -1245,7 +1245,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in OpenEuler
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1293,7 +1293,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1416,7 +1416,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         mem: 4096
         debug: true
@@ -1479,7 +1479,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         mem: 4096
         debug: true
@@ -1560,7 +1560,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         mem: 4096
         debug: true
@@ -1622,7 +1622,7 @@ jobs:
     - name: Test in OpenEuler
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":["rsync","scp","sshfs","nfs","tar"],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         mem: 4096
         debug: true
@@ -1697,7 +1697,7 @@ jobs:
     - name: Test in OpenEuler
       id: testerr
       continue-on-error: true
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1743,7 +1743,7 @@ jobs:
     - name: Test in OpenEuler
       id: testpass
       continue-on-error: true
-      uses: vmactions/openeuler-vm@18f210f27cc42c4db9ba9fb1c79343d4c48bf202
+      uses: vmactions/openeuler-vm@db132d22a269506313d12fc63c599502190d84c2
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
